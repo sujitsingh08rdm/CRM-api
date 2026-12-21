@@ -1,0 +1,14 @@
+config:
+  target: "http://localhost:8080"
+  phases:
+    - duration: 60
+      arrivalRate: 5
+  defaults:
+    - headers:
+      Content-type: "application/json"
+
+scenarios:
+  - name: "Auth"
+    flow:
+      - get:
+          url: "/api/auth/"

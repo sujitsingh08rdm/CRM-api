@@ -1,0 +1,57 @@
+import dotenv from "dotenv";
+dotenv.config();
+
+import express, { Request, Response } from "express";
+import mongoose from "mongoose";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import morgan from "morgan";
+import helmet from "helmet";
+import { rateLimit } from "express-rate-limit";
+
+import AuthRouter from "./auth-service/auth.router";
+import { errorHandler, notFound } from "./middleware/global.middleware";
+import LeadRouter from "./leads-service/lead.router";
+
+mongoose
+  .connect(process.env.DB!)
+  .then(() => console.log("Connected to DB"))
+  .catch((err) => console.log("Error connecting to Db -> ", err));
+
+const app = express();
+
+app.use(cors({ origin: process.env.CLIENT, credentials: true }));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(morgan("dev"));
+app.use(cookieParser());
+app.use(helmet());
+
+const limit = rateLimit({
+  windowMs: 600000,
+  max: 100,
+  message: "Too Many Requests",
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+app.listen(process.env.PORT, () => {
+  console.log(`Server is running on PORT -> ${process.env.PORT}`);
+});
+
+// Routes
+app.get("/health", (_req: Request, res: Response) =>
+  res.status(200).json({
+    success: true,
+    message: "Sigma Sellers service is running successfully",
+    service: "Sigma Sellers",
+    timestamp: new Date().toISOString(),
+  }),
+);
+
+app.use("/api/auth", limit, AuthRouter);
+app.use("/api/leads", limit, LeadRouter);
+
+// error handling
+app.use(errorHandler);
+app.use(notFound);
