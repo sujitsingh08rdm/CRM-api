@@ -26,7 +26,7 @@ export const getLeads = asyncHandler(
     }
     const result = await leadService.getLeads(filter);
 
-    res.status(201).json({ ...result, success: true });
+    res.status(200).json({ ...result, success: true });
   },
 );
 
@@ -41,7 +41,7 @@ export const getLeadById = asyncHandler(
       req.session.id as string,
     );
 
-    res.status(201).json({ ...result, success: true });
+    res.status(200).json({ ...result, success: true });
   },
 );
 
@@ -71,7 +71,7 @@ export const updateLead = asyncHandler(
       owner,
       updates,
     );
-    res.status(201).json({ ...result, success: true });
+    res.status(200).json({ ...result, success: true });
   },
 );
 
@@ -86,7 +86,7 @@ export const deleteLead = asyncHandler(
       leadId as string,
       req.session.id as string,
     );
-    res.status(201).json({ ...result, success: true });
+    res.status(200).json({ ...result, success: true });
   },
 );
 
@@ -100,7 +100,7 @@ export const reorderLead = asyncHandler(
       req.session.id as string,
       updates,
     );
-    res.status(201).json({ ...result, success: true });
+    res.status(200).json({ ...result, success: true });
   },
 );
 

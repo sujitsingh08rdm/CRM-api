@@ -12,6 +12,8 @@ import { rateLimit } from "express-rate-limit";
 import AuthRouter from "./auth-service/auth.router";
 import { errorHandler, notFound } from "./middleware/global.middleware";
 import LeadRouter from "./leads-service/lead.router";
+import ContactRouter from "./contact-service/contact.router";
+import TaskRouter from "./task-service/task.router";
 
 mongoose
   .connect(process.env.DB!)
@@ -27,6 +29,7 @@ app.use(morgan("dev"));
 app.use(cookieParser());
 app.use(helmet());
 
+// rate limiter
 const limit = rateLimit({
   windowMs: 600000,
   max: 100,
@@ -35,6 +38,7 @@ const limit = rateLimit({
   legacyHeaders: false,
 });
 
+// Listen to port
 app.listen(process.env.PORT, () => {
   console.log(`Server is running on PORT -> ${process.env.PORT}`);
 });
@@ -51,6 +55,8 @@ app.get("/health", (_req: Request, res: Response) =>
 
 app.use("/api/auth", limit, AuthRouter);
 app.use("/api/leads", limit, LeadRouter);
+app.use("/api/contacts", limit, ContactRouter);
+app.use("/api/tasks", limit, TaskRouter);
 
 // error handling
 app.use(errorHandler);
