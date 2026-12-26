@@ -12,9 +12,13 @@ const taskSchema = new mongoose.Schema(
     relatedContact: {
       ref: "Contact",
       type: mongoose.Types.ObjectId,
-      required: true,
+      default: null,
     },
-    relatedLead: { req: "Lead", type: mongoose.Types.ObjectId, required: true },
+    relatedLead: {
+      ref: "Lead",
+      type: mongoose.Types.ObjectId,
+      default: null,
+    },
     title: {
       type: String,
       required: [true, "Title is required"],
