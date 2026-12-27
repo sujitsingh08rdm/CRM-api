@@ -14,6 +14,7 @@ import { errorHandler, notFound } from "./middleware/global.middleware";
 import LeadRouter from "./leads-service/lead.router";
 import ContactRouter from "./contact-service/contact.router";
 import TaskRouter from "./task-service/task.router";
+import NoteRouter from "./note-service/note.router";
 
 mongoose
   .connect(process.env.DB!)
@@ -44,11 +45,11 @@ app.listen(process.env.PORT, () => {
 });
 
 // Routes
-app.get("/health", (_req: Request, res: Response) =>
+app.get("/api/health", (_req: Request, res: Response) =>
   res.status(200).json({
     success: true,
-    message: "Sigma Sellers service is running successfully",
-    service: "Sigma Sellers",
+    message: "CRM services are running fine",
+    service: "CRM ",
     timestamp: new Date().toISOString(),
   }),
 );
@@ -57,6 +58,7 @@ app.use("/api/auth", limit, AuthRouter);
 app.use("/api/leads", limit, LeadRouter);
 app.use("/api/contacts", limit, ContactRouter);
 app.use("/api/tasks", limit, TaskRouter);
+app.use("/api/notes", limit, NoteRouter);
 
 // error handling
 app.use(errorHandler);
