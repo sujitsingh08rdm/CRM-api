@@ -2,10 +2,13 @@ import { ApiError } from "../utils/api-error";
 import { Note } from "./note.model";
 
 export const getNotes = async (filters: any) => {
-  const notes = await Note.find(filters).sort({
-    pinned: -1,
-    createdAt: -1,
-  });
+  const notes = await Note.find(filters)
+    .sort({
+      pinned: -1,
+      createdAt: -1,
+    })
+    .populate("lead", "name email company")
+    .populate("contact", "name email company");
   return { notes, message: "Notes fetched successfully" };
 };
 
