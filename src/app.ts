@@ -15,6 +15,7 @@ import LeadRouter from "./leads-service/lead.router";
 import ContactRouter from "./contact-service/contact.router";
 import TaskRouter from "./task-service/task.router";
 import NoteRouter from "./note-service/note.router";
+import AnalyticRouter from "./analytic-service/analytic.router";
 
 mongoose
   .connect(process.env.DB!)
@@ -59,6 +60,7 @@ app.use("/api/leads", limit, LeadRouter);
 app.use("/api/contacts", limit, ContactRouter);
 app.use("/api/tasks", limit, TaskRouter);
 app.use("/api/notes", limit, NoteRouter);
+app.use("/api/analytics", AnalyticRouter);
 
 // error handling
 app.use(errorHandler);
