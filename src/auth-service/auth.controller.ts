@@ -3,6 +3,8 @@ import * as authService from "./auth.service";
 import { SessionRequest } from "./auth.interface";
 import asyncHandler from "../utils/async-handler";
 import { ApiError } from "../utils/api-error";
+import AuthModel from "./auth.model";
+import bcrypt from "bcrypt";
 
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -51,15 +53,69 @@ export const updateProfile = asyncHandler(
       throw new ApiError(401, "Unauthenticated");
     }
 
-    const user = await authService.updateProfile(
-      req.session.id.toString(),
-      req.body,
-    );
+    const { name, company } = req.body;
+
+    const user = await authService.updateProfile(req.session.id.toString(), {
+      name,
+      company,
+    });
 
     res.status(200).json({
       success: true,
       message: "Profile updated successfully",
       user,
+    });
+  },
+);
+
+export const changePassword = asyncHandler(
+  async (req: SessionRequest, res: Response) => {
+    const { currentPassword, newPassword } = req.body;
+
+    // 1. Validate request body
+    if (!currentPassword || !newPassword) {
+      throw new ApiError(400, "All fields are required");
+    }
+
+    if (newPassword.length < 8) {
+      throw new ApiError(400, "Password must be at least 8 characters");
+    }
+
+    if (!req.session?.id) {
+      throw new ApiError(401, "Unauthenticated");
+    }
+
+    // 2. Get logged-in user's ID from session
+    const userId = req.session.id;
+
+    // 3. Find user
+    const user = await AuthModel.findById(userId).select("+password");
+
+    if (!user) {
+      throw new ApiError(404, "User not found");
+    }
+
+    // 4. Compare current password with hashed password
+    const isPasswordValid = await bcrypt.compare(
+      currentPassword,
+      user.password,
+    );
+
+    if (!isPasswordValid) {
+      throw new ApiError(400, "Current password is incorrect");
+    }
+
+    // IMPORANT : SINCE WE ARE ALREADY USING PRE SAVE FOR PASSWORD CHANGE IN SCHEMA DONT CHANGE IT HERE
+    // // 5. Hash new password
+    // const hashedPassword = await bcrypt.hash(newPassword, 12);
+
+    // 6. Update password
+    user.password = newPassword;
+    await user.save();
+
+    return res.status(200).json({
+      message: "Password changed successfully",
+      success: true,
     });
   },
 );

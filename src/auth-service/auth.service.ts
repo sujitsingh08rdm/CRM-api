@@ -105,8 +105,8 @@ export const updateProfile = async (userId: string, body: any) => {
     userId,
     {
       $set: {
-        contactNo: body.contactNo,
-        address: body.address,
+        name: body.name,
+        company: body.company,
       },
     },
     {

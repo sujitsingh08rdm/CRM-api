@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   authHealth,
+  changePassword,
   getSession,
   login,
   logout,
@@ -20,6 +21,7 @@ AuthRouter.post("/login", DtoMiddleware(loginDtoSchema), login);
 AuthRouter.get("/session", authMiddleware, getSession);
 AuthRouter.post("/refresh-token", RefreshMiddleware, refreshToken);
 AuthRouter.post("/logout", logout);
-AuthRouter.put("/profile", authMiddleware, updateProfile);
+AuthRouter.put("/update-user", authMiddleware, updateProfile);
+AuthRouter.put("/change-password", authMiddleware, changePassword);
 
 export default AuthRouter;
