@@ -16,6 +16,7 @@ import ContactRouter from "./contact-service/contact.router";
 import TaskRouter from "./task-service/task.router";
 import NoteRouter from "./note-service/note.router";
 import AnalyticRouter from "./analytic-service/analytic.router";
+import AiRouter from "./ai-service/ai.router";
 
 mongoose
   .connect(process.env.DB!)
@@ -56,11 +57,12 @@ app.get("/api/health", (_req: Request, res: Response) =>
 );
 
 app.use("/api/auth", limit, AuthRouter);
-app.use("/api/leads", limit, LeadRouter);
-app.use("/api/contacts", limit, ContactRouter);
-app.use("/api/tasks", limit, TaskRouter);
-app.use("/api/notes", limit, NoteRouter);
+app.use("/api/leads", LeadRouter);
+app.use("/api/contacts", ContactRouter);
+app.use("/api/tasks", TaskRouter);
+app.use("/api/notes", NoteRouter);
 app.use("/api/analytics", AnalyticRouter);
+app.use("/api/ai", AiRouter);
 
 // error handling
 app.use(errorHandler);

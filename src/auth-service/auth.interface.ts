@@ -14,6 +14,7 @@ export interface SessionPayloadInterface {
   id: string | Types.ObjectId;
   name: string;
   email: string;
+  company: string;
 }
 
 export interface UserResponseInterface {

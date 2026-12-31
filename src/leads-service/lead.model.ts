@@ -45,8 +45,8 @@ const leadSchema = new mongoose.Schema(
     tags: [{ type: String, trim: true }],
     order: { type: Number, default: 0 },
     value: { type: Number, default: 0, min: 0 },
-    // aiSummary: { type: String, default: "" },
-    // aiRiskScore: { type: Number, default: null },
+    aiSummary: { type: String, default: "" },
+    aiRiskScore: { type: Number, default: null },
   },
   { timestamps: true },
 );

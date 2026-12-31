@@ -28,6 +28,7 @@ const toSession = (
   id: user._id,
   name: user.name,
   email: user.email,
+  company: user.company,
 });
 
 const issueTokens = async (user: InstanceType<typeof AuthModel>) => {

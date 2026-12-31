@@ -28,6 +28,7 @@ export const RefreshMiddleware = async (
       id: user._id,
       name: user.name,
       email: user.email,
+      company: user.company,
     };
 
     next();
