@@ -49,6 +49,7 @@ export const authMiddleware = async (
       id: payload.id,
       email: payload.email,
       name: payload.name,
+      company: payload.company,
     };
     next();
   } catch (error) {
